@@ -10,6 +10,7 @@ En ligne : <https://skyfall.iooner.io/>
 - Estime la date de rentrée à partir de l'orbite publiée (TLE) et affiche la marge d'erreur.
 - Trace sur une carte le couloir survolé pendant la fenêtre de rentrée.
 - Indique si la rentrée pourrait être visible : jour ou nuit, nuages prévus, et passages près de la position du visiteur s'il la partage.
+- S'affiche en anglais, ou en français si le navigateur est en français, avec un choix manuel de la langue et du thème clair ou sombre.
 
 Les dates sont des estimations. Elles ne remplacent pas les prévisions officielles.
 
