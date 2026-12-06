@@ -1,0 +1,15 @@
+# Identifiants Space-Track : ne jamais publier
+cache/config.php
+
+# Fichiers de travail du relais
+cache/*.lock
+cache/*.tmp
+cache/*.json
+
+# Données Space-Track : leur redistribution est encadrée par l'accord d'utilisation
+datas/*
+!datas/.gitkeep
+
+# Système
+.DS_Store
+Thumbs.db
