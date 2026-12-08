@@ -57,7 +57,7 @@ h1{font-size:34px;line-height:1;display:flex;align-items:center;gap:12px}
 .prefs{display:flex;gap:8px;align-items:center}
 .seg{display:inline-flex}
 .seg button,#themeBtn{padding:4px 9px;font:500 12px var(--mono)}
-.seg button{border-radius:0} .seg button:first-child{border-radius:6px 0 0 6px} .seg button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.seg button{border-radius:0} .seg button+button{margin-left:-1px} .seg button:first-child{border-radius:6px 0 0 6px} .seg button:last-child{border-radius:0 6px 6px 0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 html[lang="en"] [data-l="fr"],html[lang="fr"] [data-l="en"]{display:none!important}
 @media (max-width:560px){.tools{align-items:flex-start}}
@@ -94,7 +94,9 @@ html[lang="en"] [data-l="fr"],html[lang="fr"] [data-l="en"]{display:none!importa
 .vis button{padding:4px 10px;font-size:13px;margin-left:6px} .vis .ok{color:var(--calm);font-weight:600}
 .tle{font:11px/1.5 var(--mono);color:var(--muted);overflow-x:auto;white-space:pre;margin:0}
 .list{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.list h2{font-size:18px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.list h2{font-size:18px}
+.seg:empty{display:none}
 #rows{list-style:none;margin:0;padding:0;max-height:760px;overflow-y:auto}
 #rows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-left:4px solid var(--line);border-radius:0;padding:10px 12px;background:transparent}
 #rows button.s24{border-left-color:var(--crit)} #rows button.s7{border-left-color:var(--warn)} #rows button.past{opacity:.6}
@@ -106,8 +108,8 @@ html[lang="en"] [data-l="fr"],html[lang="fr"] [data-l="en"]{display:none!importa
 .empty{padding:16px;color:var(--muted)} .empty button{margin-left:6px;padding:3px 9px;font-size:13px}
 .filters{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
 #q{width:100%;font:14px var(--body);padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.kinds{display:flex;flex-wrap:wrap;gap:6px}
-.kinds button{padding:3px 9px;font-size:12.5px}
+.kinds{display:flex;flex-wrap:wrap;gap:4px} .kinds:empty{display:none}
+.kinds button{flex:1 1 auto;padding:3px 6px;font-size:12px;white-space:nowrap}
 .kinds button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .guide{border-top:1px solid var(--line);padding-top:16px}
 .guide[open]{margin-bottom:-16px}
@@ -171,7 +173,7 @@ html[lang="en"] [data-l="fr"],html[lang="fr"] [data-l="en"]{display:none!importa
 </div>
 
 <aside class="list">
-  <h2><span data-l="en">Upcoming estimated re-entries</span><span data-l="fr">Prochaines rentrées estimées</span></h2>
+  <div class="lhead"><h2><span data-l="en">Estimated re-entries</span><span data-l="fr">Rentrées estimées</span></h2><div class="seg" id="stats" role="group" aria-label="Status"></div></div>
   <div class="filters">
     <input type="search" id="q" placeholder="Search by name or NORAD number" aria-label="Search" autocomplete="off">
     <div class="kinds" id="kinds" role="group" aria-label="Object type"></div>
@@ -456,7 +458,7 @@ const TXT = {
     },
     howTail:" L'objet arrive presque à l'horizontale à environ 7,8 km/s.",
     themes:{ auto:'Thème : auto', light:'Thème : clair', dark:'Thème : sombre' }, themeTitle:'Changer de thème (auto, clair, sombre)',
-    langGroup:'Langue', search:'Chercher un nom ou un numéro NORAD', searchAria:'Chercher un objet par nom ou numéro NORAD', kindsAria:"Type d'objet",
+    langGroup:'Langue', search:'Chercher un nom ou un numéro NORAD', searchAria:'Chercher un objet par nom ou numéro NORAD', kindsAria:"Type d'objet", statAria:'État', stat:{ all:'Tous', up:'À venir', past:'Rentrés' },
     mapAria:"Carte du monde avec le couloir de rentrée de l'objet sélectionné",
     cnt:{ 1:"N'afficher que les rentrées sous 24 h", 7:"N'afficher que les rentrées sous 7 jours", 60:'Afficher toutes les rentrées sous 60 jours' },
     loading:'Chargement…', noDataBadge:'Données indisponibles',
@@ -498,7 +500,7 @@ const TXT = {
   },
   en: {
     locale:'en-GB', dec:'.', day:'d', west:'W',
-    kinds:{ all:'All', starlink:'Starlink', stage:'Rocket stages', debris:'Debris', sat:'Satellites' },
+    kinds:{ all:'All', starlink:'Starlink', stage:'Stages', debris:'Debris', sat:'Satellites' },
     kind:{ starlink:'Starlink', stage:'Rocket stage', debris:'Debris', sat:'Satellite' },
     how:{
       starlink:'Uncontrolled re-entry. A Starlink is designed to burn up completely: it breaks apart at about 80 km altitude and nothing is meant to reach the ground.',
@@ -508,7 +510,7 @@ const TXT = {
     },
     howTail:' The object comes in almost horizontally at about 7.8 km/s.',
     themes:{ auto:'Theme: auto', light:'Theme: light', dark:'Theme: dark' }, themeTitle:'Change theme (auto, light, dark)',
-    langGroup:'Language', search:'Search by name or NORAD number', searchAria:'Search for an object by name or NORAD number', kindsAria:'Object type',
+    langGroup:'Language', search:'Search by name or NORAD number', searchAria:'Search for an object by name or NORAD number', kindsAria:'Object type', statAria:'Status', stat:{ all:'All', up:'Upcoming', past:'Past' },
     mapAria:'World map with the re-entry corridor of the selected object',
     cnt:{ 1:'Show only re-entries within 24 h', 7:'Show only re-entries within 7 days', 60:'Show all re-entries within 60 days' },
     loading:'Loading…', noDataBadge:'Data unavailable',
@@ -562,7 +564,7 @@ let dataAt = null, dataRaw = '', dataOk = null;   // heure du dernier relevé Sp
 function badge(){ const b = $('badge');
   if(dataAt){ const age = Date.now() - dataAt; b.textContent = S.badgeAge(dur(age)); b.title = S.badgeTitle(fmtDate(dataAt)); b.className = 'badge' + (age > 3*H ? '' : ' real'); }   // au-delà de 3 h, le cadre passe en alerte
   else { b.title = ''; b.className = 'badge' + (dataOk ? ' real' : ''); b.textContent = dataOk === false ? S.noDataBadge : dataOk ? (dataRaw ? S.badgeSnap(dataRaw) : 'Space-Track') : S.loading; } }
-let fQ = '', fKind = 'all', fDays = 60, curView = [];   // filtres de la liste
+let fQ = '', fKind = 'all', fDays = 60, fStat = 'up', curView = [];   // par défaut : seulement les rentrées à venir   // filtres de la liste
 const KINDS = ['all','starlink','stage','debris','sat'];
 
 const PAYS = {US:'États-Unis',PRC:'Chine',CIS:'Russie',FR:'France',JPN:'Japon',IND:'Inde',ESA:'ESA',UK:'Royaume-Uni',GER:'Allemagne',IT:'Italie',CA:'Canada',ISRA:'Israël',SKOR:'Corée du Sud',NKOR:'Corée du Nord',BRAZ:'Brésil',AUS:'Australie',SPN:'Espagne',ARGN:'Argentine',NZ:'Nouvelle-Zélande',IRAN:'Iran',TURK:'Turquie',UAE:'Émirats arabes unis',INDO:'Indonésie',LUXE:'Luxembourg',NETH:'Pays-Bas',SWED:'Suède',NOR:'Norvège',FIN:'Finlande',DEN:'Danemark',POL:'Pologne',SWTZ:'Suisse',BEL:'Belgique',SING:'Singapour',TWN:'Taïwan',ROC:'Taïwan',THAI:'Thaïlande',MALA:'Malaisie',SAUD:'Arabie saoudite',EGYP:'Égypte',SAFR:'Afrique du Sud',MEX:'Mexique',UKR:'Ukraine',KAZ:'Kazakhstan',ITSO:'Intelsat',SES:'SES',EUTE:'Eutelsat',EUME:'Eumetsat',GLOB:'Globalstar',ORB:'Orbcomm',IM:'Inmarsat',O3B:'O3b',AB:'Arabsat',AC:'AsiaSat',ISS:'ISS',NATO:'OTAN',DJI:'Djibouti',LTU:'Lituanie',BGR:'Bulgarie',CZCH:'Tchéquie',HUN:'Hongrie',POR:'Portugal',GREC:'Grèce',PAKI:'Pakistan',VTNM:'Viêt Nam',PHL:'Philippines',CHLE:'Chili',COL:'Colombie',PER:'Pérou',NIG:'Nigeria',KEN:'Kenya',TBD:'',SEAL:'Sea Launch'};
@@ -596,6 +598,7 @@ function view(){
   const now = Date.now(), q = fQ.trim().toLowerCase();
   return shown.filter(o => (fKind === 'all' || o.kind === fKind) &&
     (!q || o.name.toLowerCase().includes(q) || o.norad.toLowerCase().includes(q) || String(o.desig || '').toLowerCase().includes(q)) &&
+    (fStat === 'all' || (fStat === 'past') === (o.T + o.win < now)) &&
     (fDays >= 60 || (o.T + o.win > now && o.T - now < fDays * DAY)));
 }
 function renderList(){
@@ -607,8 +610,11 @@ function renderList(){
   document.querySelectorAll('.counts button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.days === fDays)));
   const rest = objs.length - shown.length;
   $('hidden').textContent = rest ? S.hidden(rest) : '';
+  const base = fStat === 'all' ? shown : shown.filter(o => (fStat === 'past') === (o.T + o.win < now));
   $('kinds').innerHTML = KINDS.filter(k => k === 'all' || shown.some(o => o.kind === k)).map(k =>
-    '<button type="button" data-kind="'+k+'" aria-pressed="'+(fKind === k)+'">'+S.kinds[k]+' <span class="num">'+(k === 'all' ? shown.length : shown.filter(o => o.kind === k).length)+'</span></button>').join('');
+    '<button type="button" data-kind="'+k+'" aria-pressed="'+(fKind === k)+'">'+S.kinds[k]+' <span class="num">'+(k === 'all' ? base.length : base.filter(o => o.kind === k).length)+'</span></button>').join('');
+  $('stats').innerHTML = shown.length > live.length ? [['up', live.length], ['past', shown.length - live.length], ['all', '']].map(k =>
+    '<button type="button" data-stat="'+k[0]+'" aria-pressed="'+(fStat === k[0])+'">'+S.stat[k[0]]+(k[1] === '' ? '' : ' '+k[1])+'</button>').join('') : '';
   curView = view();
   const ol = $('rows'); ol.innerHTML = '';
   if(!shown.length) ol.innerHTML = '<li class="empty">'+(objs.length || dataOk !== null ? S.none60 : S.loading)+'</li>';
@@ -626,7 +632,7 @@ function renderList(){
     li.appendChild(b); ol.appendChild(li);
   });
   const clr = document.getElementById('clr');
-  if(clr) clr.addEventListener('click', () => { fQ = ''; fKind = 'all'; fDays = 60; $('q').value = ''; renderList(); draw(); });
+  if(clr) clr.addEventListener('click', () => { fQ = ''; fKind = 'all'; fDays = 60; fStat = 'all'; $('q').value = ''; renderList(); draw(); });
 }
 function render(){ renderList(); detail(); draw(); }
 
@@ -775,7 +781,7 @@ function applyLang(){
   document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
   $('langs').setAttribute('aria-label', S.langGroup);
   $('q').placeholder = S.search; $('q').setAttribute('aria-label', S.searchAria);
-  $('kinds').setAttribute('aria-label', S.kindsAria); $('map').setAttribute('aria-label', S.mapAria);
+  $('kinds').setAttribute('aria-label', S.kindsAria); $('stats').setAttribute('aria-label', S.statAria); $('map').setAttribute('aria-label', S.mapAria);
   document.querySelectorAll('.counts button').forEach(b => { b.title = S.cnt[b.dataset.days]; });
   applyTheme(); $('tip').style.display = 'none';
 }
@@ -791,8 +797,9 @@ $('map').addEventListener('mouseleave', () => { $('tip').style.display = 'none';
 $('map').addEventListener('click', e => { const h = showTip(e); if(h && h.o){ sel = h.o; render(); $('tip').style.display = 'none'; } });
 let qTimer = 0;
 $('q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { fQ = e.target.value; renderList(); draw(); }, 150); });
+$('stats').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; fStat = b.dataset.stat; if(fStat === 'past') fDays = 60; renderList(); draw(); });
 $('kinds').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; fKind = b.dataset.kind; renderList(); draw(); });
-document.querySelectorAll('.counts button').forEach(b => b.addEventListener('click', () => { fDays = +b.dataset.days; renderList(); draw(); }));
+document.querySelectorAll('.counts button').forEach(b => b.addEventListener('click', () => { fDays = +b.dataset.days; if(fDays < 60 && fStat === 'past') fStat = 'up'; renderList(); draw(); }));
 if(store.get('skyfall.guide') === '1') $('guide').open = true;
 $('guide').addEventListener('toggle', () => store.set('skyfall.guide', $('guide').open ? '1' : '0'));
 window.addEventListener('resize', draw);
